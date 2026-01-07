@@ -1,0 +1,39 @@
+// See https://containers.dev/implementors/json_reference/ for configuration reference
+{
+  "name": "Angular & Java Dev Environment",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Angular.ng-template",           // Inteligência para Angular
+        "vscjava.vscode-java-pack",      // Pacote completo para Java (Debugger, Maven, etc)
+        "vscjava.vscode-spring-boot-dashboard",
+        "loiane.angular-extension-pack", // Se for usar Spring Boot
+        "esbenp.prettier-vscode",
+        "ghcr.io/devcontainers/features/java:1"         // Formatação de código
+      ],
+      "settings": {
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-17",
+            "path": "/usr/lib/jvm/java-17-openjdk-amd64",
+            "default": true
+          }
+        ]
+      }
+    }
+  },
+  "appPort": [4200],
+  // 4200 (Angular), 8080 (Padrão Java/Spring)
+  "forwardPorts": [4200, 8080],
+
+  // Instala as dependências do Angular automaticamente ao criar o container
+  "postCreateCommand": "npm install",
+
+  "remoteUser": "node"
+}
+
+
+
